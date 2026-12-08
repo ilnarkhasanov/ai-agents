@@ -1,0 +1,29 @@
+{
+  "image": "billing-api:demo",
+  "findings": [
+    {
+      "id": "F-001",
+      "package": "demo-http-client",
+      "installed_version": "1.4.0",
+      "severity": "HIGH",
+      "description": "При перенаправлении HTTP-запроса на другой домен библиотека сохраняет заголовок Authorization. Это может привести к раскрытию токена. Неизвестно, использует ли приложение перенаправления.",
+      "fixed_version": "1.4.2"
+    },
+    {
+      "id": "F-002",
+      "package": "demo-archive-reader",
+      "installed_version": "2.1.0",
+      "severity": "MEDIUM",
+      "description": "Обработка специально сформированного архива может вызвать чрезмерное потребление памяти и завершение процесса. Неизвестно, принимает ли приложение архивы от пользователей. Сведения об исправлении отсутствуют.",
+      "fixed_version": null
+    },
+    {
+      "id": "F-003",
+      "package": "demo-template-engine",
+      "installed_version": "0.9.3",
+      "severity": "CRITICAL",
+      "description": "Сканер сообщил о проблеме безопасности. Техническое описание, условия эксплуатации и подтверждающие данные отсутствуют.",
+      "fixed_version": null
+    }
+  ]
+}
