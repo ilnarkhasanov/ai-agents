@@ -11,11 +11,14 @@ from models import BudgetReport
 
 class ExcelReportTests(unittest.TestCase):
     def test_round_trip_preserves_amounts_blanks_and_text(self):
-        report = BudgetReport(period="Январь 2027", items=[
-            {"category": "Еда", "name": "Продукты", "amount": "1234.56"},
-            {"category": "Поездка", "name": "=1+1", "amount": None},
-            {"category": "Книга", "name": "Подарочные экземпляры", "amount": 0},
-        ])
+        report = BudgetReport(
+            period="Январь 2027",
+            items=[
+                {"category": "Еда", "name": "Продукты", "amount": "1234.56"},
+                {"category": "Поездка", "name": "=1+1", "amount": None},
+                {"category": "Книга", "name": "Подарочные экземпляры", "amount": 0},
+            ],
+        )
         with TemporaryDirectory() as directory:
             path = save_budget(report, Path(directory) / "budget.xlsx")
             workbook = load_workbook(path)
@@ -31,9 +34,12 @@ class ExcelReportTests(unittest.TestCase):
 
     def test_rejects_negative_amount(self):
         with self.assertRaises(ValidationError):
-            BudgetReport(period="Январь", items=[
-                {"category": "Еда", "name": "Продукты", "amount": -1},
-            ])
+            BudgetReport(
+                period="Январь",
+                items=[
+                    {"category": "Еда", "name": "Продукты", "amount": -1},
+                ],
+            )
 
     def test_rejects_empty_report(self):
         with self.assertRaises(ValidationError):

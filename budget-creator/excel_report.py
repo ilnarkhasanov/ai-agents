@@ -18,17 +18,21 @@ def save_budget(report: BudgetReport, path: Path) -> Path:
     sheet.title = "Бюджет"
     sheet.append(["Бюджет", report.period])
     sheet.append(["Валюта", "Российский рубль (RUB)"])
-    sheet.append(["Пустая сумма — требуется уточнение; итог учитывает заполненные суммы."])
+    sheet.append(
+        ["Пустая сумма — требуется уточнение; итог учитывает заполненные суммы."]
+    )
     sheet.merge_cells("A3:D3")
     sheet.append(["Категория", "Статья расходов", "Сумма, ₽", "Комментарий"])
 
     for item in report.items:
-        sheet.append([
-            item.category,
-            item.name,
-            float(item.amount) if item.amount is not None else None,
-            item.note or ("Уточните сумму" if item.amount is None else ""),
-        ])
+        sheet.append(
+            [
+                item.category,
+                item.name,
+                float(item.amount) if item.amount is not None else None,
+                item.note or ("Уточните сумму" if item.amount is None else ""),
+            ]
+        )
 
     last = sheet.max_row
     sheet.append(["Итого по заполненным суммам", None, f"=SUM(C5:C{last})"])
@@ -39,7 +43,8 @@ def save_budget(report: BudgetReport, path: Path) -> Path:
         for cell in row:
             # Текст модели всегда остаётся текстом, даже если начинается с '='.
             if isinstance(cell.value, str) and cell.coordinate not in {
-                f"C{total_row}", f"C{total_row + 1}"
+                f"C{total_row}",
+                f"C{total_row + 1}",
             }:
                 cell.data_type = "s"
             cell.font = Font(name="Calibri", size=11)
@@ -59,7 +64,9 @@ def save_budget(report: BudgetReport, path: Path) -> Path:
         sheet.column_dimensions[column].width = width
     sheet.freeze_panes = "C5"
     sheet.auto_filter.ref = f"A4:D{last}"
-    validation = DataValidation(type="decimal", operator="greaterThanOrEqual", formula1=0, allow_blank=True)
+    validation = DataValidation(
+        type="decimal", operator="greaterThanOrEqual", formula1=0, allow_blank=True
+    )
     validation.showErrorMessage = True
     validation.errorTitle = "Некорректная сумма"
     validation.error = "Введите число не меньше нуля."
