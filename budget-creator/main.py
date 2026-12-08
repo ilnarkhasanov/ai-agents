@@ -13,9 +13,7 @@ async def main():
     source = (BASE_DIR / "budget_plan.txt").read_text(encoding="utf-8")
     if not source.strip():
         raise ValueError("Заполните budget_plan.txt описанием бюджета.")
-    result = await agent.run(
-        source, usage_limits=UsageLimits(request_limit=3)
-    )
+    result = await agent.run(source, usage_limits=UsageLimits(request_limit=3))
     output = save_budget(result.output, BASE_DIR / "budget.xlsx")
     print(f"Отчёт сохранён: {output}")
 
